@@ -56,7 +56,7 @@ export default function WorkoutsPage() {
     const [sets, setSets] = useLocalStorage<ExerciseSet[]>('strengthSets', []);
     const [loggedOfficeWorkouts, setLoggedOfficeWorkouts] = useLocalStorage<LoggedOfficeWorkout[]>('loggedOfficeWorkouts', []);
     const [exerciseName, setExerciseName] = useState("پرس سینه");
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    
 
     useEffect(() => {
         const fetchWorkouts = async () => {
@@ -97,7 +97,7 @@ export default function WorkoutsPage() {
       setSets(sets.filter((set) => set.id !== id));
     };
 
-    const handleLogOfficeWorkout = (workout: OfficeWorkout) => {
+    const handleLogOfficeWorkout = (workout: OfficeWorkout, closeDialog: () => void) => {
         const newLog: LoggedOfficeWorkout = {
             id: Date.now(),
             title: workout.title,
@@ -107,7 +107,7 @@ export default function WorkoutsPage() {
             completedAt: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
         };
         setLoggedOfficeWorkouts([...loggedOfficeWorkouts, newLog]);
-        setIsDialogOpen(false); // Close the dialog after logging
+        closeDialog(); // Close the dialog after logging
     };
 
     const handleDeleteLoggedOfficeWorkout = (id: number) => {
@@ -249,7 +249,7 @@ export default function WorkoutsPage() {
                     ) : (
                     <div className="grid gap-4">
                         {officeWorkouts.map((workout) => (
-                        <Dialog key={workout.title} onOpenChange={setIsDialogOpen}>
+                        <Dialog key={workout.title}>
                         <DialogTrigger asChild>
                             <Card className="cursor-pointer hover:bg-accent transition-colors">
                                 <CardContent className="p-4 flex items-center gap-4">
@@ -296,10 +296,15 @@ export default function WorkoutsPage() {
                                 <DialogClose asChild>
                                     <Button variant="outline">بستن</Button>
                                 </DialogClose>
-                                <Button onClick={() => handleLogOfficeWorkout(workout)}>
-                                    <Check className="ml-2 h-4 w-4" />
-                                    ثبت تمرین
-                                </Button>
+                                <DialogClose asChild>
+                                    <Button onClick={(e) => {
+                                        const closeDialog = () => e.currentTarget.click();
+                                        handleLogOfficeWorkout(workout, closeDialog);
+                                    }}>
+                                        <Check className="ml-2 h-4 w-4" />
+                                        ثبت تمرین
+                                    </Button>
+                                </DialogClose>
                             </DialogFooter>
                         </DialogContent>
                         </Dialog>
@@ -360,3 +365,4 @@ export default function WorkoutsPage() {
     </div>
   );
 }
+
