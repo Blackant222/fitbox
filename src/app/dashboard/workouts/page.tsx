@@ -28,6 +28,8 @@ import {
   DialogDescription,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import * as WorkoutIcons from '@/components/workout-icons';
+
 
 interface ExerciseSet {
   id: number;
@@ -56,7 +58,6 @@ export default function WorkoutsPage() {
               setOfficeWorkouts(result.workouts);
             } catch (error) {
               console.error("Failed to generate office workouts:", error);
-              // Optionally, set some default workouts on error
             } finally {
               setIsGeneratingWorkouts(false);
             }
@@ -82,6 +83,11 @@ export default function WorkoutsPage() {
   
     const handleDeleteSet = (id: number) => {
       setSets(sets.filter((set) => set.id !== id));
+    };
+    
+    const getWorkoutIcon = (iconName: string) => {
+        const IconComponent = (WorkoutIcons as any)[iconName];
+        return IconComponent ? <IconComponent className="w-24 h-24 text-primary" /> : <WorkoutIcons.DefaultWorkoutIcon className="w-24 h-24 text-primary" />;
     };
 
   return (
@@ -206,14 +212,9 @@ export default function WorkoutsPage() {
                   <DialogTrigger asChild>
                     <Card className="cursor-pointer hover:bg-accent transition-colors">
                         <CardContent className="p-4 flex items-center gap-4">
-                        <Image
-                            src={`https://picsum.photos/seed/${workout.title.replace(/\s/g, '-')}/200/200`}
-                            alt={workout.title}
-                            width={100}
-                            height={100}
-                            data-ai-hint={workout.imageHint}
-                            className="rounded-md object-cover w-24 h-24"
-                        />
+                        <div className="w-24 h-24 flex items-center justify-center bg-primary/10 rounded-lg">
+                           {getWorkoutIcon(workout.imageHint)}
+                        </div>
                         <div className="flex-grow">
                             <h3 className="font-bold">{workout.title}</h3>
                             <p className="text-sm text-muted-foreground">{workout.description}</p>
@@ -233,21 +234,16 @@ export default function WorkoutsPage() {
                       <DialogTitle className="text-2xl">{workout.title}</DialogTitle>
                       <DialogDescription>{workout.description}</DialogDescription>
                     </DialogHeader>
-                    <div className="py-4">
+                    <div className="py-4 text-right">
+                         <div className="w-full h-48 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+                           {getWorkoutIcon(workout.imageHint)}
+                        </div>
                         <h4 className="font-semibold mb-2">چگونه انجام دهیم:</h4>
                         <ul className="list-decimal list-inside space-y-2">
                            {workout.instructions.map((step, index) => (
                             <li key={index}>{step}</li>
                            ))}
                         </ul>
-                         <Image
-                            src={`https://picsum.photos/seed/${workout.title.replace(/\s/g, '-')}/400/300`}
-                            alt={workout.title}
-                            width={400}
-                            height={300}
-                            data-ai-hint={workout.imageHint}
-                            className="rounded-md object-cover w-full mt-4"
-                        />
                     </div>
                   </DialogContent>
                 </Dialog>

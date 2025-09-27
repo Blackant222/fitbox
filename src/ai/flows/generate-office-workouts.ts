@@ -5,6 +5,7 @@
  *
  * - generateOfficeWorkouts - A function that generates a list of office workouts.
  * - GenerateOfficeWorkoutsInput - The input type for the generateOfficeWorkouts function.
+ * - OfficeWorkout - The type for a single office workout.
  * - GenerateOfficeWorkoutsOutput - The return type for the generateOfficeWorkouts function.
  */
 
@@ -20,9 +21,9 @@ export type GenerateOfficeWorkoutsInput = z.infer<typeof GenerateOfficeWorkoutsI
 const OfficeWorkoutSchema = z.object({
     title: z.string().describe("The name of the exercise."),
     description: z.string().describe("A brief, one-sentence description of the exercise and its benefit."),
-    duration: z.string().describe("The estimated duration of the exercise (e.g., '1 minute', '3 minutes')."),
+    duration: z.string().describe("The estimated duration of the exercise (e.g., '۱ دقیقه', '۳ دقیقه')."),
     instructions: z.array(z.string()).describe("A list of step-by-step instructions on how to perform the exercise."),
-    imageHint: z.string().describe("One or two keywords for a stock photo to illustrate the workout, e.g. 'neck stretch' or 'desk pushup'."),
+    imageHint: z.string().describe("An icon name that best represents the exercise. Choose from: 'NeckStretch', 'WristStretch', 'DeskPushup', 'ChairSquat', 'TorsoTwist', 'ShoulderRoll', 'LegExtension', 'BackStretch'"),
 });
 export type OfficeWorkout = z.infer<typeof OfficeWorkoutSchema>;
 
@@ -45,7 +46,11 @@ The user's profile is as follows:
 - Primary Fitness Goal: {{{primaryGoal}}}
 - Weekly Activity Level: {{{activityLevel}}}
 
-Based on this profile, create a list of 3 exercises they can do at their desk. For each exercise, provide a title, a short description, the duration, step-by-step instructions, and a simple two-word hint for finding an image. Focus on exercises that relieve strain from sitting, improve posture, or provide a quick energy boost.
+Based on this profile, create a list of 3 exercises they can do at their desk. For each exercise, provide a title, a short description, the duration, and step-by-step instructions.
+
+**CRITICAL**: All output text (title, description, instructions) MUST be in Persian (Farsi).
+
+For the imageHint, you must choose the most relevant icon name from the following list: 'NeckStretch', 'WristStretch', 'DeskPushup', 'ChairSquat', 'TorsoTwist', 'ShoulderRoll', 'LegExtension', 'BackStretch'.
 `,
 });
 
