@@ -6,12 +6,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Dumbbell, Flame, Target, Zap, User } from "lucide-react";
+import { Dumbbell, Flame, Target, Zap } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { FitBoxLogo } from "@/components/icons";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 const quickActions = [
     {
@@ -42,7 +38,7 @@ const quickActions = [
 
 export default function DashboardPage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6" dir="rtl">
       <Card className="bg-primary/10 border-primary/20">
           <CardHeader>
             <CardTitle>خوش آمدید!</CardTitle>
@@ -86,7 +82,7 @@ export default function DashboardPage() {
             <Flame className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">۱,۸۳۲</div>
+            <div className="text-2xl font-bold">۱٬۸۳۲</div>
             <p className="text-xs text-muted-foreground">این هفته سوزانده شد</p>
           </CardContent>
         </Card>
