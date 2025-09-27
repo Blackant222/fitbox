@@ -19,10 +19,10 @@ export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
   
-  const { theme, setTheme } = useTheme();
+  const { theme } = useTheme();
   const { designTokens, updateTokens, resetTokens, loading } = useDesign();
   
-  const [localTokens, setLocalTokens] = useState<DesignTokens>(designTokens);
+  const [localTokens, setLocalTokens] = useState<DesignTokens | null>(null);
 
   useEffect(() => {
     const sessionAuth = sessionStorage.getItem('admin-auth');
@@ -32,7 +32,7 @@ export default function AdminPage() {
   }, []);
 
   useEffect(() => {
-     if(!loading) {
+     if(!loading && designTokens) {
         setLocalTokens(designTokens);
      }
   }, [loading, designTokens, theme]);
@@ -49,17 +49,22 @@ export default function AdminPage() {
   };
 
   const handleTokenChange = (key: keyof DesignTokens, value: string) => {
-    setLocalTokens(prev => ({ ...prev, [key]: value }));
+    if (localTokens) {
+      setLocalTokens(prev => ({ ...prev!, [key]: value }));
+    }
   };
   
   const handleSaveChanges = () => {
-    updateTokens(localTokens);
-    alert("Changes saved!");
+    if (localTokens) {
+      updateTokens(localTokens);
+      alert("Changes saved!");
+    }
   };
 
   const handleReset = () => {
       resetTokens();
-      setLocalTokens(theme === 'dark' ? defaultDarkTokens : defaultLightTokens);
+      const defaultTokens = theme === 'dark' ? defaultDarkTokens : defaultLightTokens;
+      setLocalTokens(defaultTokens);
   };
 
   if (!isAuthenticated) {
@@ -88,6 +93,14 @@ export default function AdminPage() {
     );
   }
 
+  if (loading || !localTokens) {
+    return (
+        <DashboardLayout>
+            <p>Loading design tokens...</p>
+        </DashboardLayout>
+    );
+  }
+
   const colorTokens = Object.entries(localTokens).filter(([key]) => key.startsWith('--') && key !== '--radius');
   const otherTokens = Object.entries(localTokens).filter(([key]) => !key.startsWith('--') || key === '--radius');
 
@@ -106,9 +119,6 @@ export default function AdminPage() {
             </div>
         </div>
       
-        {loading ? (
-            <p>Loading design tokens...</p>
-        ) : (
           <Tabs defaultValue="colors">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="colors">Colors</TabsTrigger>
@@ -130,6 +140,7 @@ export default function AdminPage() {
                            value={value}
                            onChange={(e) => handleTokenChange(key as keyof DesignTokens, e.target.value)}
                            className="p-0 w-12 h-12 border-none cursor-pointer appearance-none"
+                           style={{ backgroundColor: value }}
                          />
                        </div>
                         <div className="flex-1">
@@ -177,10 +188,7 @@ export default function AdminPage() {
               </Card>
             </TabsContent>
           </Tabs>
-        )}
       </div>
     </DashboardLayout>
   );
 }
-
-    

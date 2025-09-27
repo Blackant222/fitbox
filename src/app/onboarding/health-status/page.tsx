@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
+import { useEffect } from 'react';
 
 const conditions = [
   { id: 'hypertension', label: 'فشار خون بالا' },
@@ -19,29 +20,30 @@ const conditions = [
 export default function HealthStatusPage() {
   const router = useRouter();
   const { user, updateUser } = useUser();
-  const { register, handleSubmit, getValues, setValue } = useForm({
+  const { register, handleSubmit, setValue, watch } = useForm({
     defaultValues: {
       healthConditions: user?.healthConditions || [],
     },
   });
 
+  const watchedConditions = watch('healthConditions');
+
   const handleCheckboxChange = (id: string, checked: boolean) => {
-    const currentValues: string[] = getValues('healthConditions');
-    let newValues: string[];
+    let currentValues = [...watchedConditions];
 
     if (id === 'none') {
-        newValues = checked ? ['none'] : [];
+        currentValues = checked ? ['none'] : [];
     } else {
-        const filteredValues = currentValues.filter(v => v !== 'none');
+        currentValues = currentValues.filter(v => v !== 'none');
         if (checked) {
-            newValues = [...filteredValues, id];
+            currentValues.push(id);
         } else {
-            newValues = filteredValues.filter(v => v !== id);
+            currentValues = currentValues.filter(v => v !== id);
         }
     }
-    setValue('healthConditions', newValues);
+    setValue('healthConditions', currentValues, { shouldDirty: true });
   };
-
+  
   const onSubmit = (data: { healthConditions: string[] }) => {
     updateUser(data);
     router.push('/onboarding/summary');
@@ -63,7 +65,7 @@ export default function HealthStatusPage() {
                             <Checkbox 
                                 id={item.id} 
                                 onCheckedChange={(checked) => handleCheckboxChange(item.id, !!checked)}
-                                checked={getValues('healthConditions').includes(item.id)}
+                                checked={watchedConditions.includes(item.id)}
                             />
                             <Label htmlFor={item.id}>{item.label}</Label>
                         </div>

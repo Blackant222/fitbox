@@ -64,9 +64,9 @@ export default function DashboardLayout({
                  <button className="p-2 rounded-full hover:bg-secondary">
                   <Bell className="h-5 w-5" />
                 </button>
-                <button className="p-2 rounded-full hover:bg-secondary">
+                <Link href="/ash" className="p-2 rounded-full hover:bg-secondary">
                   <Settings className="h-5 w-5" />
-                </button>
+                </Link>
                 <Avatar>
                     <AvatarImage src={user?.avatarUrl} />
                     <AvatarFallback><User /></AvatarFallback>
@@ -79,7 +79,7 @@ export default function DashboardLayout({
       {showNav && (
         <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center gap-2 p-2 rounded-full border bg-background/90 backdrop-blur-sm shadow-lg">
           {menuItems.map((item) => {
-            const isActive = item.href === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(item.href);
+            const isActive = (item.href === '/dashboard' && pathname === '/dashboard') || (item.href !== '/dashboard' && pathname.startsWith(item.href));
             return (
               <Link
                 key={item.href}

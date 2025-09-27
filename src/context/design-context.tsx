@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useMemo } from 'react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { useTheme } from 'next-themes';
 
@@ -32,7 +32,7 @@ export interface DesignTokens {
 
 // Define the context type
 interface DesignContextType {
-  designTokens: DesignTokens;
+  designTokens: DesignTokens | null;
   updateTokens: (newTokens: Partial<DesignTokens>) => void;
   resetTokens: () => void;
   loading: boolean;
@@ -87,7 +87,7 @@ export const defaultDarkTokens: DesignTokens = {
 
 
 const DesignContext = createContext<DesignContextType>({
-  designTokens: defaultDarkTokens,
+  designTokens: null,
   updateTokens: () => {},
   resetTokens: () => {},
   loading: true,
@@ -98,14 +98,15 @@ const DesignContext = createContext<DesignContextType>({
 export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
   const [lightTokens, setLightTokens] = useLocalStorage<DesignTokens>('design-tokens-light', defaultLightTokens);
   const [darkTokens, setDarkTokens] = useLocalStorage<DesignTokens>('design-tokens-dark', defaultDarkTokens);
-  const [loading, setLoading] = useState(true);
-  const { theme } = useTheme();
-
+  const { theme, resolvedTheme } = useTheme();
+  const [isClient, setIsClient] = useState(false);
+  
   useEffect(() => {
-    setLoading(false);
+    setIsClient(true);
   }, []);
 
   const colorToHsl = (color: string): string => {
+    if (!color) return '';
     if (color.startsWith('hsl')) return color;
     if (color.startsWith('#')) {
       let r = 0, g = 0, b = 0;
@@ -142,7 +143,7 @@ export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
 
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && !loading) {
+    if (isClient) {
         const root = document.documentElement;
         
         let styleString = '';
@@ -157,7 +158,7 @@ export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
             return str;
         }
 
-        styleString += generateThemeString(':root', lightTokens);
+        styleString += generateThemeString(':root, .light', lightTokens);
         styleString += generateThemeString('.dark', darkTokens);
         
         let styleTag = document.head.querySelector('style[data-theme="dynamic"]');
@@ -168,12 +169,12 @@ export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
         }
         styleTag.innerHTML = styleString;
     }
-  }, [lightTokens, darkTokens, loading]);
+  }, [lightTokens, darkTokens, isClient]);
 
 
   const updateTokens = (newTokens: Partial<DesignTokens>) => {
-    const isDark = document.documentElement.classList.contains('dark');
-    if (isDark) {
+    const activeTheme = resolvedTheme || theme;
+    if (activeTheme === 'dark') {
       setDarkTokens(prev => ({ ...prev, ...newTokens }));
     } else {
       setLightTokens(prev => ({ ...prev, ...newTokens }));
@@ -185,15 +186,14 @@ export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
     setDarkTokens(defaultDarkTokens);
   };
   
-  const getActiveTokens = () => {
-      if (typeof window !== 'undefined' && theme === 'dark') {
-          return darkTokens;
-      }
-      return lightTokens;
-  }
+  const designTokens = useMemo(() => {
+    if (!isClient) return null; // Don't provide tokens on server
+    const activeTheme = resolvedTheme || theme;
+    return activeTheme === 'dark' ? darkTokens : lightTokens;
+  }, [isClient, resolvedTheme, theme, darkTokens, lightTokens]);
 
   return (
-    <DesignContext.Provider value={{ designTokens: getActiveTokens(), updateTokens, resetTokens, loading }}>
+    <DesignContext.Provider value={{ designTokens, updateTokens, resetTokens, loading: !isClient }}>
       {children}
     </DesignContext.Provider>
   );
@@ -207,5 +207,3 @@ export const useDesign = () => {
   }
   return context;
 };
-
-    
