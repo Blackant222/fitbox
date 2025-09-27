@@ -1,13 +1,12 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { Plus, LineChart, Clock, Zap, Trash2 } from "lucide-react";
+import { Plus, LineChart, Clock, Zap, Trash2, Loader2, Info } from "lucide-react";
 import { useLocalStorage } from '@/hooks/use-local-storage';
-import { defaultOfficeWorkouts, OfficeWorkout } from '@/lib/data';
 import {
   Table,
   TableBody,
@@ -19,6 +18,16 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Image from 'next/image';
+import { useUser } from '@/context/user-context';
+import { generateOfficeWorkouts, OfficeWorkout } from '@/ai/flows/generate-office-workouts';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 interface ExerciseSet {
   id: number;
@@ -29,9 +38,33 @@ interface ExerciseSet {
 }
 
 export default function WorkoutsPage() {
-    const [workouts] = useLocalStorage<OfficeWorkout[]>('officeWorkouts', defaultOfficeWorkouts);
+    const { user } = useUser();
+    const [officeWorkouts, setOfficeWorkouts] = useState<OfficeWorkout[]>([]);
+    const [isGeneratingWorkouts, setIsGeneratingWorkouts] = useState(false);
     const [sets, setSets] = useLocalStorage<ExerciseSet[]>('strengthSets', []);
     const [exerciseName, setExerciseName] = useState("پرس سینه");
+
+    useEffect(() => {
+        const fetchWorkouts = async () => {
+          if (user?.primaryGoal && user?.activityLevel) {
+            setIsGeneratingWorkouts(true);
+            try {
+              const result = await generateOfficeWorkouts({
+                primaryGoal: user.primaryGoal,
+                activityLevel: user.activityLevel,
+              });
+              setOfficeWorkouts(result.workouts);
+            } catch (error) {
+              console.error("Failed to generate office workouts:", error);
+              // Optionally, set some default workouts on error
+            } finally {
+              setIsGeneratingWorkouts(false);
+            }
+          }
+        };
+        fetchWorkouts();
+    }, [user]);
+
 
     const handleAddSet = (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
@@ -161,32 +194,66 @@ export default function WorkoutsPage() {
             </div>
         </TabsContent>
         <TabsContent value="office">
+            {isGeneratingWorkouts ? (
+                 <div className="flex justify-center items-center h-48">
+                    <Loader2 className="w-8 h-8 animate-spin" />
+                    <p className="mr-2">در حال تولید تمرینات مناسب شما...</p>
+                </div>
+            ) : (
             <div className="grid gap-4">
-                {workouts.map((workout) => (
-                <Card key={workout.id}>
-                    <CardContent className="p-4 flex items-center gap-4">
-                    {workout.image &&
+                {officeWorkouts.map((workout) => (
+                <Dialog key={workout.title}>
+                  <DialogTrigger asChild>
+                    <Card className="cursor-pointer hover:bg-accent transition-colors">
+                        <CardContent className="p-4 flex items-center gap-4">
                         <Image
-                            src={workout.image.imageUrl}
+                            src={`https://picsum.photos/seed/${workout.title.replace(/\s/g, '-')}/200/200`}
                             alt={workout.title}
                             width={100}
                             height={100}
-                            data-ai-hint={workout.image.imageHint}
+                            data-ai-hint={workout.imageHint}
                             className="rounded-md object-cover w-24 h-24"
                         />
-                    }
-                    <div className="flex-grow">
-                        <h3 className="font-bold">{workout.title}</h3>
-                        <p className="text-sm text-muted-foreground">{workout.description}</p>
-                        <p className="text-xs text-muted-foreground mt-2">{workout.duration}</p>
+                        <div className="flex-grow">
+                            <h3 className="font-bold">{workout.title}</h3>
+                            <p className="text-sm text-muted-foreground">{workout.description}</p>
+                            <p className="text-xs text-muted-foreground mt-2 flex items-center">
+                               <Clock className="w-3 h-3 ml-1" />
+                               {workout.duration}
+                            </p>
+                        </div>
+                         <Button size="icon" variant="ghost">
+                            <Info className="w-6 h-6 text-primary" />
+                        </Button>
+                        </CardContent>
+                    </Card>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[425px]" dir="rtl">
+                    <DialogHeader>
+                      <DialogTitle className="text-2xl">{workout.title}</DialogTitle>
+                      <DialogDescription>{workout.description}</DialogDescription>
+                    </DialogHeader>
+                    <div className="py-4">
+                        <h4 className="font-semibold mb-2">چگونه انجام دهیم:</h4>
+                        <ul className="list-decimal list-inside space-y-2">
+                           {workout.instructions.map((step, index) => (
+                            <li key={index}>{step}</li>
+                           ))}
+                        </ul>
+                         <Image
+                            src={`https://picsum.photos/seed/${workout.title.replace(/\s/g, '-')}/400/300`}
+                            alt={workout.title}
+                            width={400}
+                            height={300}
+                            data-ai-hint={workout.imageHint}
+                            className="rounded-md object-cover w-full mt-4"
+                        />
                     </div>
-                    <Button size="icon" variant="ghost">
-                        <Zap className="w-6 h-6 text-primary" />
-                    </Button>
-                    </CardContent>
-                </Card>
+                  </DialogContent>
+                </Dialog>
                 ))}
             </div>
+            )}
         </TabsContent>
       </Tabs>
     </div>
