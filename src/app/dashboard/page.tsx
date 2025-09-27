@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { FitBoxLogo } from "@/components/icons";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const quickActions = [
     {
@@ -49,10 +50,13 @@ export default function DashboardPage() {
                     Zee <span className="text-primary">FitBox</span>
                 </span>
             </Link>
-            <Avatar>
-                <AvatarImage src="https://picsum.photos/seed/1/100/100" />
-                <AvatarFallback><User /></AvatarFallback>
-            </Avatar>
+            <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <Avatar>
+                    <AvatarImage src="https://picsum.photos/seed/1/100/100" />
+                    <AvatarFallback><User /></AvatarFallback>
+                </Avatar>
+            </div>
         </header>
         
       <Card className="bg-primary/10 border-primary/20">
