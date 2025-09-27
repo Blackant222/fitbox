@@ -39,48 +39,48 @@ interface DesignContextType {
 
 // Default values for the tokens
 export const defaultLightTokens: DesignTokens = {
-    '--background': '#F5F5F7',
-    '--foreground': '#09090B',
-    '--card': '#FAFAFA',
-    '--card-foreground': '#09090B',
-    '--popover': '#FAFAFA',
-    '--popover-foreground': '#09090B',
-    '--primary': '#A9A9A9',
-    '--primary-foreground': '#000000',
-    '--secondary': '#E5E5E5',
-    '--secondary-foreground': '#09090B',
-    '--muted': '#E5E5E5',
-    '--muted-foreground': '#71717A',
-    '--accent': '#2E2E2E',
-    '--accent-foreground': '#FAFAFA',
-    '--destructive': '#D50000',
-    '--destructive-foreground': '#FAFAFA',
-    '--border': '#E1E1E1',
-    '--input': '#E1E1E1',
-    '--ring': '#A9A9A9',
+    '--background': '240 10% 96%',
+    '--foreground': '240 10% 3.9%',
+    '--card': '240 10% 98%',
+    '--card-foreground': '240 10% 3.9%',
+    '--popover': '240 10% 98%',
+    '--popover-foreground': '240 10% 3.9%',
+    '--primary': '0 0% 66.3%',
+    '--primary-foreground': '0 0% 0%',
+    '--secondary': '0 0% 90%',
+    '--secondary-foreground': '240 10% 3.9%',
+    '--muted': '0 0% 90%',
+    '--muted-foreground': '240 3.8% 46.1%',
+    '--accent': '0 0% 18%',
+    '--accent-foreground': '0 0% 98%',
+    '--destructive': '0 100% 41.8%',
+    '--destructive-foreground': '0 0% 98%',
+    '--border': '0 0% 88.2%',
+    '--input': '0 0% 88.2%',
+    '--ring': '0 0% 66.3%',
     '--radius': '0.5rem',
 };
 
 export const defaultDarkTokens: DesignTokens = {
-    '--background': '#121212',
-    '--foreground': '#FAFAFA',
-    '--card': '#000000',
-    '--card-foreground': '#FAFAFA',
-    '--popover': '#000000',
-    '--popover-foreground': '#FAFAFA',
-    '--primary': '#A9A9A9',
-    '--primary-foreground': '#000000',
-    '--secondary': '#2E2E2E',
-    '--secondary-foreground': '#FAFAFA',
-    '--muted': '#2E2E2E',
-    '--muted-foreground': '#A1A1AA',
-    '--accent': '#39FF14',
-    '--accent-foreground': '#121212',
-    '--destructive': '#D50000',
-    '--destructive-foreground': '#FAFAFA',
-    '--border': '#4A4A4A',
-    '--input': '#4A4A4A',
-    '--ring': '#A9A9A9',
+    '--background': '0 0% 7.1%',
+    '--foreground': '0 0% 98%',
+    '--card': '0 0% 0%',
+    '--card-foreground': '0 0% 98%',
+    '--popover': '0 0% 0%',
+    '--popover-foreground': '0 0% 98%',
+    '--primary': '0 0% 66.3%',
+    '--primary-foreground': '0 0% 0%',
+    '--secondary': '0 0% 18%',
+    '--secondary-foreground': '0 0% 98%',
+    '--muted': '0 0% 18%',
+    '--muted-foreground': '0 0% 62.8%',
+    '--accent': '81 99% 51.6%',
+    '--accent-foreground': '0 0% 7.1%',
+    '--destructive': '0 100% 41.8%',
+    '--destructive-foreground': '0 0% 98%',
+    '--border': '0 0% 29%',
+    '--input': '0 0% 29%',
+    '--ring': '0 0% 66.3%',
     '--radius': '0.5rem',
 };
 
@@ -104,22 +104,25 @@ export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && !loading) {
         const root = document.documentElement;
+        const isDark = root.classList.contains('dark');
         
-        let styleString = ':root {';
-        Object.entries(lightTokens).forEach(([key, value]) => {
-            styleString += `${key}: ${value};`;
-        });
-        styleString += '}';
+        let styleString = '';
 
-        styleString += '.dark {';
-        Object.entries(darkTokens).forEach(([key, value]) => {
-            styleString += `${key}: ${value};`;
-        });
-        styleString += '}';
+        const generateThemeString = (themePrefix: string, tokens: DesignTokens) => {
+            let str = `${themePrefix} {`;
+            Object.entries(tokens).forEach(([key, value]) => {
+                str += `${key}: ${value};`;
+            });
+            str += '}';
+            return str;
+        }
 
-        let styleTag = document.querySelector('style[data-theme="dynamic"]');
+        styleString += generateThemeString(':root', lightTokens);
+        styleString += generateThemeString('.dark', darkTokens);
+        
+        let styleTag = document.head.querySelector('style[data-theme="dynamic"]');
         if (!styleTag) {
             styleTag = document.createElement('style');
             styleTag.setAttribute('data-theme', 'dynamic');
@@ -127,7 +130,7 @@ export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
         }
         styleTag.innerHTML = styleString;
     }
-}, [lightTokens, darkTokens]);
+  }, [lightTokens, darkTokens, loading]);
 
 
   const updateTokens = (newTokens: Partial<DesignTokens>) => {

@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    /* These are fallbacks, the dynamic values will be injected by DesignProvider */
     --background: 240 10% 96%; /* #f0f0f0 - Light Mode Background */
     --foreground: 240 10% 3.9%;
     --card: 240 10% 98%;
