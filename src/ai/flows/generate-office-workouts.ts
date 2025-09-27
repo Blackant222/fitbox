@@ -22,6 +22,8 @@ const OfficeWorkoutSchema = z.object({
     title: z.string().describe("The name of the exercise."),
     description: z.string().describe("A brief, one-sentence description of the exercise and its benefit."),
     duration: z.string().describe("The estimated duration of the exercise (e.g., '۱ دقیقه', '۳ دقیقه')."),
+    sets: z.string().describe("The recommended number of sets (e.g., '۳ ست')."),
+    reps: z.string().describe("The recommended number of repetitions per set (e.g., '۱۰-۱۲ تکرار')."),
     instructions: z.array(z.string()).describe("A list of step-by-step instructions on how to perform the exercise."),
     imageHint: z.string().describe("An icon name that best represents the exercise. Choose from: 'NeckStretch', 'WristStretch', 'DeskPushup', 'ChairSquat', 'TorsoTwist', 'ShoulderRoll', 'LegExtension', 'BackStretch'"),
 });
@@ -46,9 +48,9 @@ The user's profile is as follows:
 - Primary Fitness Goal: {{{primaryGoal}}}
 - Weekly Activity Level: {{{activityLevel}}}
 
-Based on this profile, create a list of 3 exercises they can do at their desk. For each exercise, provide a title, a short description, the duration, and step-by-step instructions.
+Based on this profile, create a list of 3 exercises they can do at their desk. For each exercise, provide a title, a short description, the duration, recommended sets and reps, and step-by-step instructions.
 
-**CRITICAL**: All output text (title, description, instructions) MUST be in Persian (Farsi).
+**CRITICAL**: All output text (title, description, instructions, sets, reps) MUST be in Persian (Farsi).
 
 For the imageHint, you must choose the most relevant icon name from the following list: 'NeckStretch', 'WristStretch', 'DeskPushup', 'ChairSquat', 'TorsoTwist', 'ShoulderRoll', 'LegExtension', 'BackStretch'.
 `,
