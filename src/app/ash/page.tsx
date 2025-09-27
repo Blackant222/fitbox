@@ -4,11 +4,13 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useDesign, DesignTokens, defaultLightTokens, defaultDarkTokens } from '@/context/design-context';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useTheme } from 'next-themes';
+import DashboardLayout from '../dashboard/layout';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const ADMIN_PASSWORD = "Ashyas2710";
 
@@ -17,9 +19,10 @@ export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
   
-  const { theme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { designTokens, updateTokens, resetTokens, loading } = useDesign();
-  const [localTokens, setLocalTokens] = useState<DesignTokens>(theme === 'dark' ? defaultDarkTokens : defaultLightTokens);
+  
+  const [localTokens, setLocalTokens] = useState<DesignTokens>(designTokens);
 
   useEffect(() => {
     const sessionAuth = sessionStorage.getItem('admin-auth');
@@ -46,15 +49,18 @@ export default function AdminPage() {
   };
 
   const handleTokenChange = (key: keyof DesignTokens, value: string) => {
-    const newTokens = { ...localTokens, [key]: value };
-    setLocalTokens(newTokens);
-    updateTokens({ [key]: value });
+    setLocalTokens(prev => ({ ...prev, [key]: value }));
   };
   
+  const handleSaveChanges = () => {
+    updateTokens(localTokens);
+    alert("Changes saved!");
+  };
+
   const handleReset = () => {
       resetTokens();
       setLocalTokens(theme === 'dark' ? defaultDarkTokens : defaultLightTokens);
-  }
+  };
 
   if (!isAuthenticated) {
     return (
@@ -82,33 +88,99 @@ export default function AdminPage() {
     );
   }
 
+  const colorTokens = Object.entries(localTokens).filter(([key]) => key.startsWith('--') && key !== '--radius');
+  const otherTokens = Object.entries(localTokens).filter(([key]) => !key.startsWith('--') || key === '--radius');
+
   return (
-    <div className="container mx-auto p-4 sm:p-6 lg:p-8">
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold">Design System Controller</h1>
-        <div className="flex gap-4">
-            <Button onClick={handleReset} variant="destructive">Reset to Defaults</Button>
-            <Button onClick={() => router.push('/dashboard')}>Go to App</Button>
-        </div>
-      </div>
-      
-      {loading ? (
-          <p>Loading design tokens...</p>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Object.entries(localTokens).map(([key, value]) => (
-            <div key={key} className="space-y-2">
-                <Label htmlFor={key} className="font-mono text-xs">{key}</Label>
-                <Input
-                id={key}
-                type="text"
-                value={value}
-                onChange={(e) => handleTokenChange(key as keyof DesignTokens, e.target.value)}
-                />
+    <DashboardLayout>
+      <div className="flex flex-col gap-6" dir="rtl">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <h1 className="text-3xl font-bold font-headline">Design System Controller</h1>
+                <p className="text-muted-foreground">Adjust the look and feel of the app in real-time.</p>
             </div>
-            ))}
+            <div className="flex items-center gap-2">
+                <Button onClick={handleSaveChanges} className="bg-accent text-accent-foreground hover:bg-accent/90">Save Changes</Button>
+                <Button onClick={handleReset} variant="destructive">Reset</Button>
+                <Button onClick={() => router.push('/dashboard')} variant="outline">Go to App</Button>
+            </div>
         </div>
-      )}
-    </div>
+      
+        {loading ? (
+            <p>Loading design tokens...</p>
+        ) : (
+          <Tabs defaultValue="colors">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="colors">Colors</TabsTrigger>
+              <TabsTrigger value="styles">Styles & Fonts</TabsTrigger>
+            </TabsList>
+            <TabsContent value="colors">
+              <Card>
+                <CardHeader>
+                    <CardTitle>Color Palette</CardTitle>
+                    <CardDescription>Click on the color swatch to open the picker.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {colorTokens.map(([key, value]) => (
+                    <div key={key} className="flex items-center gap-4">
+                       <div className="relative">
+                         <Input
+                           id={key}
+                           type="color"
+                           value={value}
+                           onChange={(e) => handleTokenChange(key as keyof DesignTokens, e.target.value)}
+                           className="p-0 w-12 h-12 border-none cursor-pointer appearance-none"
+                         />
+                       </div>
+                        <div className="flex-1">
+                            <Label htmlFor={key} className="font-mono text-xs opacity-70">{key}</Label>
+                            <Input
+                            type="text"
+                            value={value}
+                            onChange={(e) => handleTokenChange(key as keyof DesignTokens, e.target.value)}
+                            className="font-mono mt-1"
+                            />
+                        </div>
+                    </div>
+                    ))}
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="styles">
+              <Card>
+                 <CardHeader>
+                    <CardTitle>Sizing, Borders & Fonts</CardTitle>
+                    <CardDescription>Adjust radius and other style properties.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                     {otherTokens.map(([key, value]) => (
+                        <div key={key} className="space-y-2">
+                            <Label htmlFor={key} className="font-mono text-xs">{key}</Label>
+                            <Input
+                            id={key}
+                            type="text"
+                            value={value}
+                            onChange={(e) => handleTokenChange(key as keyof DesignTokens, e.target.value)}
+                            />
+                        </div>
+                    ))}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Font Preview</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="font-headline text-3xl">Headline Font (تیتر)</p>
+                        <p className="font-body text-base mt-2">This is the body font. (این فونت بدنه است.)</p>
+                      </CardContent>
+                    </Card>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        )}
+      </div>
+    </DashboardLayout>
   );
 }
+
+    

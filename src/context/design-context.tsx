@@ -3,6 +3,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useLocalStorage } from '@/hooks/use-local-storage';
+import { useTheme } from 'next-themes';
 
 // Define the shape of our design tokens
 export interface DesignTokens {
@@ -37,50 +38,50 @@ interface DesignContextType {
   loading: boolean;
 }
 
-// Default values for the tokens
+// Default values for the tokens using HEX
 export const defaultLightTokens: DesignTokens = {
-    '--background': '240 10% 96%',
-    '--foreground': '240 10% 3.9%',
-    '--card': '240 10% 98%',
-    '--card-foreground': '240 10% 3.9%',
-    '--popover': '240 10% 98%',
-    '--popover-foreground': '240 10% 3.9%',
-    '--primary': '0 0% 66.3%',
-    '--primary-foreground': '0 0% 0%',
-    '--secondary': '0 0% 90%',
-    '--secondary-foreground': '240 10% 3.9%',
-    '--muted': '0 0% 90%',
-    '--muted-foreground': '240 3.8% 46.1%',
-    '--accent': '0 0% 18%',
-    '--accent-foreground': '0 0% 98%',
-    '--destructive': '0 100% 41.8%',
-    '--destructive-foreground': '0 0% 98%',
-    '--border': '0 0% 88.2%',
-    '--input': '0 0% 88.2%',
-    '--ring': '0 0% 66.3%',
+    '--background': '#f0f0f0',
+    '--foreground': '#09090b',
+    '--card': '#fcfcfc',
+    '--card-foreground': '#09090b',
+    '--popover': '#fcfcfc',
+    '--popover-foreground': '#09090b',
+    '--primary': '#a9a9a9',
+    '--primary-foreground': '#000000',
+    '--secondary': '#e6e6e6',
+    '--secondary-foreground': '#09090b',
+    '--muted': '#e6e6e6',
+    '--muted-foreground': '#71717a',
+    '--accent': '#2e2e2e',
+    '--accent-foreground': '#fafafa',
+    '--destructive': '#d50000',
+    '--destructive-foreground': '#fafafa',
+    '--border': '#e1e1e1',
+    '--input': '#e1e1e1',
+    '--ring': '#a9a9a9',
     '--radius': '0.5rem',
 };
 
 export const defaultDarkTokens: DesignTokens = {
-    '--background': '0 0% 7.1%',
-    '--foreground': '0 0% 98%',
-    '--card': '0 0% 0%',
-    '--card-foreground': '0 0% 98%',
-    '--popover': '0 0% 0%',
-    '--popover-foreground': '0 0% 98%',
-    '--primary': '0 0% 66.3%',
-    '--primary-foreground': '0 0% 0%',
-    '--secondary': '0 0% 18%',
-    '--secondary-foreground': '0 0% 98%',
-    '--muted': '0 0% 18%',
-    '--muted-foreground': '0 0% 62.8%',
-    '--accent': '81 99% 51.6%',
-    '--accent-foreground': '0 0% 7.1%',
-    '--destructive': '0 100% 41.8%',
-    '--destructive-foreground': '0 0% 98%',
-    '--border': '0 0% 29%',
-    '--input': '0 0% 29%',
-    '--ring': '0 0% 66.3%',
+    '--background': '#121212',
+    '--foreground': '#fafafa',
+    '--card': '#000000',
+    '--card-foreground': '#fafafa',
+    '--popover': '#000000',
+    '--popover-foreground': '#fafafa',
+    '--primary': '#a9a9a9',
+    '--primary-foreground': '#000000',
+    '--secondary': '#2e2e2e',
+    '--secondary-foreground': '#fafafa',
+    '--muted': '#2e2e2e',
+    '--muted-foreground': '#a1a1aa',
+    '--accent': '#39ff14',
+    '--accent-foreground': '#121212',
+    '--destructive': '#d50000',
+    '--destructive-foreground': '#fafafa',
+    '--border': '#4a4a4a',
+    '--input': '#4a4a4a',
+    '--ring': '#a9a9a9',
     '--radius': '0.5rem',
 };
 
@@ -98,22 +99,59 @@ export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
   const [lightTokens, setLightTokens] = useLocalStorage<DesignTokens>('design-tokens-light', defaultLightTokens);
   const [darkTokens, setDarkTokens] = useLocalStorage<DesignTokens>('design-tokens-dark', defaultDarkTokens);
   const [loading, setLoading] = useState(true);
+  const { theme } = useTheme();
 
   useEffect(() => {
     setLoading(false);
   }, []);
 
+  const colorToHsl = (color: string): string => {
+    if (color.startsWith('hsl')) return color;
+    if (color.startsWith('#')) {
+      let r = 0, g = 0, b = 0;
+      if (color.length === 4) {
+        r = parseInt(color[1] + color[1], 16);
+        g = parseInt(color[2] + color[2], 16);
+        b = parseInt(color[3] + color[3], 16);
+      } else if (color.length === 7) {
+        r = parseInt(color.substring(1, 3), 16);
+        g = parseInt(color.substring(3, 5), 16);
+        b = parseInt(color.substring(5, 7), 16);
+      }
+
+      r /= 255;
+      g /= 255;
+      b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return `${(h * 360).toFixed(0)} ${(s * 100).toFixed(1)}% ${(l * 100).toFixed(1)}%`;
+    }
+    return color; // Fallback
+  };
+
+
   useEffect(() => {
     if (typeof window !== 'undefined' && !loading) {
         const root = document.documentElement;
-        const isDark = root.classList.contains('dark');
         
         let styleString = '';
 
         const generateThemeString = (themePrefix: string, tokens: DesignTokens) => {
             let str = `${themePrefix} {`;
             Object.entries(tokens).forEach(([key, value]) => {
-                str += `${key}: ${value};`;
+                const finalValue = key.startsWith('--') && key !== '--radius' ? colorToHsl(value) : value;
+                str += `${key}: ${finalValue};`;
             });
             str += '}';
             return str;
@@ -134,11 +172,11 @@ export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
 
 
   const updateTokens = (newTokens: Partial<DesignTokens>) => {
-    const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-    if (theme === 'dark') {
-      setDarkTokens({ ...darkTokens, ...newTokens });
+    const isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+      setDarkTokens(prev => ({ ...prev, ...newTokens }));
     } else {
-      setLightTokens({ ...lightTokens, ...newTokens });
+      setLightTokens(prev => ({ ...prev, ...newTokens }));
     }
   };
 
@@ -148,7 +186,7 @@ export const DesignProvider = ({ children }: { children: React.ReactNode }) => {
   };
   
   const getActiveTokens = () => {
-      if (typeof window !== 'undefined' && document.documentElement.classList.contains('dark')) {
+      if (typeof window !== 'undefined' && theme === 'dark') {
           return darkTokens;
       }
       return lightTokens;
@@ -169,3 +207,5 @@ export const useDesign = () => {
   }
   return context;
 };
+
+    
