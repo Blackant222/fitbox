@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['Vazirmatn', 'sans-serif'],
-        headline: ['Vazirmatn', 'sans-serif'],
+        body: ['Vazirmatn', 'Roboto', 'sans-serif'],
+        headline: ['Vazirmatn', 'Roboto', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

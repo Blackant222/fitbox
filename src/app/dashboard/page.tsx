@@ -42,23 +42,7 @@ const quickActions = [
 
 export default function DashboardPage() {
   return (
-    <div className="flex flex-col gap-6" dir="rtl">
-        <header className="flex items-center justify-between">
-            <Link href="/dashboard" className="flex items-center gap-2">
-                <FitBoxLogo className="h-8 w-8 text-primary" />
-                <span className="font-bold text-xl">
-                    Zee <span className="text-primary">FitBox</span>
-                </span>
-            </Link>
-            <div className="flex items-center gap-2">
-                <ThemeToggle />
-                <Avatar>
-                    <AvatarImage src="https://picsum.photos/seed/1/100/100" />
-                    <AvatarFallback><User /></AvatarFallback>
-                </Avatar>
-            </div>
-        </header>
-        
+    <div className="flex flex-col gap-6">
       <Card className="bg-primary/10 border-primary/20">
           <CardHeader>
             <CardTitle>خوش آمدید!</CardTitle>
