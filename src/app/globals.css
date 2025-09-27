@@ -4,58 +4,58 @@
 
 @layer base {
   :root {
-    --background: 146 50% 97%; /* Very light desaturated moss green */
-    --foreground: 224 71.4% 4.1%;
-    --card: 146 50% 97%;
-    --card-foreground: 224 71.4% 4.1%;
-    --popover: 146 50% 97%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 145 31% 52%; /* Soft moss green */
-    --primary-foreground: 210 20% 98%;
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
-    --accent: 42 39% 59%; /* Subdued mustard */
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 145 31% 52%;
-    --radius: 0.75rem;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --background: 240 10% 96%; /* #f0f0f0 - Light Mode Background */
+    --foreground: 240 10% 3.9%;
+    --card: 240 10% 98%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 240 10% 98%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 0 0% 66.3%; /* #a9a9a9 - Metallic Silver */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 90%;
+    --secondary-foreground: 240 10% 3.9%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 0 0% 18%; /* #2e2e2e - Dark Gray */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 100% 41.8%; /* #d50000 - Crimson Red */
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 88.2%; /* #e1e1e1 */
+    --input: 0 0% 88.2%;
+    --ring: 0 0% 66.3%;
+    --radius: 0.5rem;
+    --chart-1: 0 0% 48%; /* Medium Gray */
+    --chart-2: 0 0% 66.3%; /* Metallic Silver */
+    --chart-3: 81 99% 51.6%; /* Neon Green */
+    --chart-4: 0 100% 41.8%; /* Crimson Red */
+    --chart-5: 0 0% 18%; /* Dark Gray */
   }
- 
+
   .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 145 31% 52%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 42 39% 59%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 145 31% 52%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --background: 0 0% 7.1%; /* #121212 - Dark Mode Background */
+    --foreground: 0 0% 98%;
+    --card: 0 0% 0%; /* Black */
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 66.3%; /* #a9a9a9 - Metallic Silver */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 18%; /* #2e2e2e */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 62.8%;
+    --accent: 81 99% 51.6%; /* #39ff14 - Neon Green */
+    --accent-foreground: 0 0% 7.1%;
+    --destructive: 0 100% 41.8%; /* #d50000 - Crimson Red */
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 29%; /* #4a4a4a */
+    --input: 0 0% 29%;
+    --ring: 0 0% 66.3%;
+    --chart-1: 0 0% 48%; /* Medium Gray */
+    --chart-2: 0 0% 66.3%; /* Metallic Silver */
+    --chart-3: 81 99% 51.6%; /* Neon Green */
+    --chart-4: 0 100% 41.8%; /* Crimson Red */
+    --chart-5: 0 0% 98%; /* White */
   }
 }
 
@@ -65,5 +65,14 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .glassmorphic {
+    @apply bg-white/10 backdrop-blur-sm border-white/20;
+  }
+  .dark .glassmorphic {
+    @apply bg-black/10 backdrop-blur-sm border-black/20;
   }
 }

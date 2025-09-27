@@ -97,7 +97,7 @@ export default function WorkoutsPage() {
       setSets(sets.filter((set) => set.id !== id));
     };
 
-    const handleLogOfficeWorkout = (workout: OfficeWorkout, closeDialog: () => void) => {
+    const handleLogOfficeWorkout = (workout: OfficeWorkout) => {
         const newLog: LoggedOfficeWorkout = {
             id: Date.now(),
             title: workout.title,
@@ -107,7 +107,6 @@ export default function WorkoutsPage() {
             completedAt: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
         };
         setLoggedOfficeWorkouts([...loggedOfficeWorkouts, newLog]);
-        closeDialog(); // Close the dialog after logging
     };
 
     const handleDeleteLoggedOfficeWorkout = (id: number) => {
@@ -120,14 +119,13 @@ export default function WorkoutsPage() {
     };
 
     const todayLoggedOfficeWorkouts = loggedOfficeWorkouts.filter(log => {
-        // Simple date check for today. In a real app, this should be more robust.
         return new Date(log.id).toDateString() === new Date().toDateString();
     });
 
   return (
     <div className="flex flex-col gap-6" dir="rtl">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight font-headline">
+        <h1 className="text-2xl font-bold tracking-tight">
           تمرینات
         </h1>
         <Button variant="outline">
@@ -138,8 +136,8 @@ export default function WorkoutsPage() {
 
       <Tabs defaultValue="strength">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="strength"><Dumbbell className="mr-2" />قدرتی</TabsTrigger>
-          <TabsTrigger value="office"><Activity className="mr-2" />پشت میز</TabsTrigger>
+          <TabsTrigger value="strength"><Dumbbell className="ml-2 h-4 w-4" />قدرتی</TabsTrigger>
+          <TabsTrigger value="office"><Activity className="ml-2 h-4 w-4" />پشت میز</TabsTrigger>
         </TabsList>
         <TabsContent value="strength">
             <div className="grid gap-6">
@@ -197,7 +195,7 @@ export default function WorkoutsPage() {
                     <Table>
                     <TableHeader>
                         <TableRow>
-                        <TableHead>حرکت</TableHead>
+                        <TableHead className="text-right">حرکت</TableHead>
                         <TableHead className="text-center">وزن</TableHead>
                         <TableHead className="text-center">تکرار</TableHead>
                         <TableHead className="text-center">استراحت</TableHead>
@@ -220,7 +218,7 @@ export default function WorkoutsPage() {
                             <TableCell className="text-center">{set.rest}s</TableCell>
                             <TableCell>
                                 <Button variant="ghost" size="icon" onClick={() => handleDeleteSet(set.id)}>
-                                <Trash2 className="h-4 w-4" />
+                                <Trash2 className="h-4 w-4 text-destructive" />
                                 <span className="sr-only">حذف ست</span>
                                 </Button>
                             </TableCell>
@@ -247,37 +245,30 @@ export default function WorkoutsPage() {
                             <p className="mr-2">در حال تولید تمرینات مناسب شما...</p>
                         </div>
                     ) : (
-                    <div className="grid gap-4">
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {officeWorkouts.map((workout) => (
                         <Dialog key={workout.title}>
                         <DialogTrigger asChild>
-                            <Card className="cursor-pointer hover:bg-accent transition-colors">
-                                <CardContent className="p-4 flex items-center gap-4">
-                                <div className="w-24 h-24 flex items-center justify-center bg-primary/10 rounded-lg">
+                            <Card className="cursor-pointer hover:bg-secondary/50 transition-colors">
+                                <CardContent className="p-4 flex flex-col items-center text-center">
+                                <div className="w-24 h-24 flex items-center justify-center bg-secondary rounded-lg mb-4">
                                     {getWorkoutIcon(workout.imageHint)}
                                 </div>
-                                <div className="flex-grow">
-                                    <h3 className="font-bold">{workout.title}</h3>
-                                    <p className="text-sm text-muted-foreground">{workout.description}</p>
-                                    <div className="text-xs text-muted-foreground mt-2 flex items-center gap-x-4">
-                                        <span className="flex items-center"><Clock className="w-3 h-3 ml-1" />{workout.duration}</span>
-                                        <span className="flex items-center"><Dumbbell className="w-3 h-3 ml-1" />{workout.sets}</span>
-                                        <span className="flex items-center"><Activity className="w-3 h-3 ml-1" />{workout.reps}</span>
-                                    </div>
+                                <h3 className="font-bold">{workout.title}</h3>
+                                <p className="text-sm text-muted-foreground line-clamp-2">{workout.description}</p>
+                                <div className="text-xs text-muted-foreground mt-2 flex items-center gap-x-4">
+                                    <span className="flex items-center"><Clock className="w-3 h-3 ml-1" />{workout.duration}</span>
                                 </div>
-                                <Button size="icon" variant="ghost">
-                                    <Info className="w-6 h-6 text-primary" />
-                                </Button>
                                 </CardContent>
                             </Card>
                         </DialogTrigger>
-                        <DialogContent className="sm:max-w-[425px]" dir="rtl">
+                        <DialogContent className="sm:max-w-[425px] glassmorphic" dir="rtl">
                             <DialogHeader>
                             <DialogTitle className="text-2xl">{workout.title}</DialogTitle>
                             <DialogDescription>{workout.description}</DialogDescription>
                             </DialogHeader>
                             <div className="py-4 text-right">
-                                <div className="w-full h-48 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+                                <div className="w-full h-48 flex items-center justify-center bg-secondary rounded-lg mb-4">
                                 {getWorkoutIcon(workout.imageHint)}
                                 </div>
                                 <div className="flex justify-around mb-4 text-center">
@@ -286,7 +277,7 @@ export default function WorkoutsPage() {
                                     <div><p className="font-bold">{workout.reps}</p><p className="text-xs text-muted-foreground">تکرارها</p></div>
                                 </div>
                                 <h4 className="font-semibold mb-2">چگونه انجام دهیم:</h4>
-                                <ul className="list-decimal list-inside space-y-2">
+                                <ul className="list-decimal list-inside space-y-2 pr-4">
                                 {workout.instructions.map((step, index) => (
                                     <li key={index}>{step}</li>
                                 ))}
@@ -297,10 +288,7 @@ export default function WorkoutsPage() {
                                     <Button variant="outline">بستن</Button>
                                 </DialogClose>
                                 <DialogClose asChild>
-                                    <Button onClick={(e) => {
-                                        const closeDialog = () => e.currentTarget.click();
-                                        handleLogOfficeWorkout(workout, closeDialog);
-                                    }}>
+                                    <Button onClick={() => handleLogOfficeWorkout(workout)} className="bg-accent text-accent-foreground hover:bg-accent/90">
                                         <Check className="ml-2 h-4 w-4" />
                                         ثبت تمرین
                                     </Button>
@@ -323,7 +311,7 @@ export default function WorkoutsPage() {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                            <TableHead>حرکت</TableHead>
+                            <TableHead className="text-right">حرکت</TableHead>
                             <TableHead className="text-center">زمان ثبت</TableHead>
                             <TableHead className="text-center">مدت</TableHead>
                             <TableHead className="text-center">ست</TableHead>
@@ -348,7 +336,7 @@ export default function WorkoutsPage() {
                                 <TableCell className="text-center">{log.reps}</TableCell>
                                 <TableCell>
                                     <Button variant="ghost" size="icon" onClick={() => handleDeleteLoggedOfficeWorkout(log.id)}>
-                                    <Trash2 className="h-4 w-4" />
+                                    <Trash2 className="h-4 w-4 text-destructive" />
                                     <span className="sr-only">حذف</span>
                                     </Button>
                                 </TableCell>
@@ -365,4 +353,3 @@ export default function WorkoutsPage() {
     </div>
   );
 }
-

@@ -51,11 +51,11 @@ export default function SummaryPage() {
 
   return (
     <div className="text-center">
-        <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-        <h1 className="text-3xl font-bold font-headline mb-2">شما آماده‌اید!</h1>
+        <CheckCircle className="w-16 h-16 text-accent mx-auto mb-4" />
+        <h1 className="text-3xl font-bold tracking-tight mb-2">شما آماده‌اید!</h1>
         <p className="text-muted-foreground mb-8">این خلاصه‌ای از پروفایل شماست. ما از این اطلاعات برای شخصی‌سازی تجربه شما استفاده خواهیم کرد.</p>
         
-        <Card className="text-right">
+        <Card className="text-right bg-secondary">
             <CardHeader>
                 <CardTitle>خلاصه پروفایل</CardTitle>
             </CardHeader>
@@ -74,7 +74,7 @@ export default function SummaryPage() {
         </Card>
 
         <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-            <Button size="lg" onClick={handleFinish}>بزن بریم!</Button>
+            <Button size="lg" onClick={handleFinish} className="bg-accent text-accent-foreground hover:bg-accent/90">بزن بریم!</Button>
             <Button size="lg" variant="outline" asChild>
                 <Link href="/onboarding/goals">ویرایش پروفایل</Link>
             </Button>
