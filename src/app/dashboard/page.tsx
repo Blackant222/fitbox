@@ -4,11 +4,10 @@
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Dumbbell, Flame, Target, Zap, User } from "lucide-react";
+import { Dumbbell, Target, Flame, Zap } from "lucide-react";
 import Link from "next/link";
 import { useUser } from "@/context/user-context";
 
@@ -17,7 +16,7 @@ const quickActions = [
         title: "ثبت تمرین",
         description: "یک جلسه تمرین جدید ثبت کنید",
         icon: Dumbbell,
-        href: "/dashboard/strength-training",
+        href: "/dashboard/workouts",
       },
       {
         title: "چالش‌ها",
@@ -35,20 +34,13 @@ const quickActions = [
         title: "ورزش سریع",
         description: "یک ورزش کوتاه پشت میزی انجام دهید",
         icon: Zap,
-        href: "/dashboard/office-workouts",
+        href: "/dashboard/workouts",
       },
 ]
 
 export default function DashboardPage() {
   const { user } = useUser();
   const userName = user?.name || 'کاربر';
-
-  // These would be calculated based on stored user data
-  const weeklyWorkouts = 4;
-  const caloriesBurned = 1832;
-  const targetWeight = 85;
-  const weightDiff = 3;
-
 
   return (
     <div className="flex flex-col gap-6" dir="rtl">
@@ -72,45 +64,6 @@ export default function DashboardPage() {
             ))}
           </CardContent>
         </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>خلاصه هفتگی</CardTitle>
-          <CardDescription>پیشرفت خود را در این هفته مرور کنید.</CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">تمرینات</CardTitle>
-            <Dumbbell className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{weeklyWorkouts}</div>
-            <p className="text-xs text-muted-foreground">۲+ نسبت به هفته قبل</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">کالری</CardTitle>
-            <Flame className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{caloriesBurned.toLocaleString('fa-IR')}</div>
-            <p className="text-xs text-muted-foreground">این هفته سوزانده شد</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">هدف</CardTitle>
-            <Target className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{targetWeight} kg</div>
-            <p className="text-xs text-muted-foreground">{weightDiff} کیلوگرم تا هدف</p>
-          </CardContent>
-        </Card>
-        </CardContent>
-      </Card>
     </div>
   );
 }

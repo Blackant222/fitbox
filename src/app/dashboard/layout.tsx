@@ -5,10 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Dumbbell,
-  BookCopy,
   UtensilsCrossed,
   LayoutDashboard,
-  Award,
   Settings,
   Bell,
   User,
@@ -29,25 +27,15 @@ export default function DashboardLayout({
 
   const menuItems = [
     {
-      href: '/dashboard/strength-training',
+      href: '/dashboard/workouts',
       label: 'تمرین',
       icon: Dumbbell,
-    },
-    {
-      href: '/dashboard/office-workouts',
-      label: 'پشت میز',
-      icon: BookCopy,
     },
     {
       href: '/dashboard',
       label: 'خانه',
       icon: LayoutDashboard,
       isHome: true,
-    },
-    {
-      href: '/dashboard/challenges',
-      label: 'چالش‌ها',
-      icon: Award,
     },
     {
       href: '/dashboard/nutrition',
@@ -97,7 +85,7 @@ export default function DashboardLayout({
               key={item.href}
               href={item.href}
               className={cn(
-                'flex flex-col items-center justify-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-all w-16 h-16',
+                'flex flex-col items-center justify-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-all w-20 h-16',
                 isActive
                   ? 'text-primary scale-110'
                   : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
