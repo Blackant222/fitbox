@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview AI-powered office workout generation flow.
@@ -10,13 +11,13 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const GenerateOfficeWorkoutsInputSchema = z.object({
+const GenerateOfficeWorkoutsInputSchema = z.object({
   activityLevel: z.string().describe("The user's general weekly activity level (e.g., '1-2 days', '3-4 days', '5-7 days')."),
   primaryGoal: z.string().describe("The user's primary fitness goal (e.g., 'weight-loss', 'muscle-gain', 'general-fitness')."),
 });
 export type GenerateOfficeWorkoutsInput = z.infer<typeof GenerateOfficeWorkoutsInputSchema>;
 
-export const OfficeWorkoutSchema = z.object({
+const OfficeWorkoutSchema = z.object({
     title: z.string().describe("The name of the exercise."),
     description: z.string().describe("A brief, one-sentence description of the exercise and its benefit."),
     duration: z.string().describe("The estimated duration of the exercise (e.g., '1 minute', '3 minutes')."),
@@ -25,7 +26,7 @@ export const OfficeWorkoutSchema = z.object({
 });
 export type OfficeWorkout = z.infer<typeof OfficeWorkoutSchema>;
 
-export const GenerateOfficeWorkoutsOutputSchema = z.object({
+const GenerateOfficeWorkoutsOutputSchema = z.object({
   workouts: z.array(OfficeWorkoutSchema),
 });
 export type GenerateOfficeWorkoutsOutput = z.infer<typeof GenerateOfficeWorkoutsOutputSchema>;
