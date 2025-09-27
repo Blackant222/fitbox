@@ -9,6 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Zee FitBox",
   description: "Your personal fitness and nutrition companion",
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
@@ -25,6 +26,8 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Vazirmatn:wght@400;500;700;900&display=swap"
           rel="stylesheet"
         />
+        <link rel="apple-touch-icon" href="/icon-192x192.png"></link>
+        <meta name="theme-color" content="#121212" />
       </head>
       <body className="font-body antialiased">
         <DesignProvider>

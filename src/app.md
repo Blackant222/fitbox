@@ -1,3 +1,4 @@
+
 # Zee FitBox Application Documentation
 
 ## 1. Overview
@@ -7,7 +8,7 @@ Zee FitBox is a production-grade personal fitness and nutrition companion design
 ## 2. Core Features
 
 ### a. Secure Authentication & User Management
-- **Full Authentication Flow:** Users can sign up, log in, and manage their accounts securely, with data persisted in the cloud.
+- **Full Authentication Flow:** Users can sign up, log in, and manage their accounts securely, with data persisted in a cloud database (e.g., Firestore).
 - **Protected Routes:** User-specific pages (like the dashboard) and the admin panel are protected and only accessible to authenticated users with the correct permissions.
 
 ### b. Onboarding Flow
@@ -44,7 +45,45 @@ A multi-step process to gather user information, including fitness goals, person
 - **Deployment:** [Firebase App Hosting](https://firebase.google.com/docs/app-hosting) with CI/CD via GitHub Actions.
 - **Testing:** Jest, React Testing Library (Unit/Integration), and Cypress (End-to-End).
 
-## 4. AI & Server Logic
+## 4. Testing Strategy
+
+The project is configured with a comprehensive testing suite to ensure code quality and prevent regressions.
+
+### a. Test Categories
+1.  **Unit Tests (Jest):** These tests validate individual functions and small, isolated pieces of logic.
+    -   **Example:** `src/lib/utils.test.ts` tests the `cn` class name utility.
+2.  **Integration Tests (Jest & React Testing Library):** These tests verify that multiple components work together as expected.
+    -   **Example:** `src/app/onboarding/page.test.tsx` renders the welcome page and ensures its child components and links are present.
+3.  **End-to-End (E2E) Tests (Cypress):** These tests simulate a full user journey in a real browser environment to validate critical user flows from start to finish.
+    -   **Example:** `cypress/e2e/onboarding.cy.ts` automates the entire onboarding process, from the welcome screen to the final dashboard redirection.
+
+### b. How to Run Tests
+- **Run all unit and integration tests:**
+  ```bash
+  npm test
+  ```
+- **Run end-to-end tests in an interactive browser:**
+  ```bash
+  npm run cypress
+  ```
+- **Run end-to-end tests in a headless browser (for CI):**
+  ```bash
+  npm run cypress:run
+  ```
+
+## 5. Advanced PWA (Progressive Web App) Features
+
+The application is configured to be an installable Progressive Web App, providing a more native-like experience.
+
+### a. App Installability
+- A `public/manifest.json` file is configured, allowing users on supported browsers (desktop and mobile) to "install" the application to their home screen or desktop.
+- The manifest defines the app's name, icons, and theme colors for a seamless integration with the operating system.
+
+### b. Push Notifications
+- The app includes the fundamental client-side logic to request user permission for push notifications.
+- When a user agrees, the app is ready to subscribe to a push service. This sets the stage for a full push notification system (e.g., using Firebase Cloud Messaging) to send timely alerts for workouts or meal plan updates, significantly boosting user engagement.
+
+## 6. AI & Server Logic
 
 The app's intelligence is powered by server-side Genkit "flows" that are executed securely via Next.js Server Actions.
 
@@ -59,7 +98,6 @@ The app's intelligence is powered by server-side Genkit "flows" that are execute
 3.  The Genkit flow constructs a prompt using user data (securely fetched from Firestore) and calls the Google Gemini LLM.
 4.  The LLM returns structured JSON, which is then sent back to the client or saved to the database.
 
-## 5. Production Readiness & DevOps
-- **CI/CD:** A GitHub Actions pipeline automatically runs all tests on every push and deploys to App Hosting on merge to the main branch.
-- **Monitoring:** The app uses Firebase Performance Monitoring and Google Analytics to track performance metrics and user behavior, providing valuable insights for optimization.
-- **Error Reporting:** Integrated error reporting (e.g., Crashlytics) alerts developers to any issues users face in production.
+## 7. Production Readiness & DevOps
+- **CI/CD:** A GitHub Actions pipeline can be configured to automatically run all tests on every push and deploy to App Hosting on merge to the main branch.
+- **Monitoring & Analytics:** The app is ready for integration with services like Firebase Performance Monitoring, Google Analytics, and Crashlytics to track performance metrics, user behavior, and errors in a production environment.
