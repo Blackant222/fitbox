@@ -48,6 +48,8 @@ export default function DashboardLayout({
     if (!name) return '';
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
   }
+  
+  const showNav = pathname !== '/ash';
 
   return (
     <div className="flex flex-col min-h-screen bg-background" dir="rtl">
@@ -75,29 +77,34 @@ export default function DashboardLayout({
 
       <main className="flex-1 p-4 sm:p-6 mb-20">{children}</main>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-40 flex justify-around p-2 border-t bg-background/95 backdrop-blur-sm">
-        {menuItems.map((item) => {
-          const isActive = item.isHome
-            ? pathname === '/dashboard'
-            : pathname.startsWith(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'flex flex-col items-center justify-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-all w-24 h-16',
-                isActive
-                  ? 'text-primary'
-                  : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
-                 item.isHome ? 'bg-primary/10 rounded-full transform -translate-y-5 shadow-lg shadow-primary/20' : ''
-              )}
-            >
-              <item.icon className="h-6 w-6" />
-              <span className="text-xs">{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
+      {showNav && (
+        <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center gap-2 p-2 rounded-full border bg-background/90 backdrop-blur-sm shadow-lg">
+          {menuItems.map((item) => {
+            const isActive = item.isHome
+              ? pathname === '/dashboard'
+              : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  'flex flex-col items-center justify-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-all',
+                  'w-20 h-14', // Consistent sizing for all items
+                  isActive
+                    ? 'text-primary'
+                    : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
+                  item.isHome 
+                    ? 'bg-primary/10 transform scale-110 -translate-y-2 shadow-md shadow-primary/20' 
+                    : ''
+                )}
+              >
+                <item.icon className="h-5 w-5" />
+                <span className="text-xs">{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      )}
     </div>
   );
 }
