@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -21,6 +22,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Trash2, Plus, LineChart } from "lucide-react";
+import { useLocalStorage } from "@/hooks/use-local-storage";
 
 interface ExerciseSet {
   id: number;
@@ -31,7 +33,7 @@ interface ExerciseSet {
 }
 
 export default function StrengthTrainingPage() {
-  const [sets, setSets] = useState<ExerciseSet[]>([]);
+  const [sets, setSets] = useLocalStorage<ExerciseSet[]>('strengthSets', []);
   const [exerciseName, setExerciseName] = useState("پرس سینه");
 
   const handleAddSet = (event: React.FormEvent<HTMLFormElement>) => {

@@ -9,32 +9,68 @@
     {
       "id": "grilled-chicken",
       "description": "Juicy grilled chicken breast with a side of steamed vegetables.",
-      "imageUrl": "https://images.unsplash.com/photo-1632158929962-a929c9e87570?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxncmlsbGVkJTIwY2hpY2tlbnxlbnwwfHx8fDE3NTg5Mzg5ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxncmlsbGVkJTIwY2hpY2tlbnxlbnwwfHx8fDE3NTg5Mzg5ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "grilled chicken"
     },
     {
       "id": "oatmeal-berries",
       "description": "A warm bowl of oatmeal topped with fresh berries and nuts.",
-      "imageUrl": "https://images.unsplash.com/photo-1602682822546-09bc5623461e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxvYXRtZWFsJTIwYmVycmllc3xlbnwwfHx8fDE3NTg4NjgwNzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1597840572572-517aa8b32fb2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxvYXRtZWFsJTIwYmVycmllc3xlbnwwfHx8fDE3NTg4NjgwNzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "oatmeal berries"
     },
     {
       "id": "salmon-asparagus",
       "description": "Baked salmon fillet with a side of roasted asparagus.",
-      "imageUrl": "https://images.unsplash.com/photo-1683538503204-fec7fc504067?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzYWxtb24lMjBhc3BhcmFndXN8ZW58MHx8fHwxNzU4ODgxMjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1721460195314-b18fa6e64a10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzYWxtb24lMjBhc3BhcmFndXN8ZW58MHx8fHwxNzU4ODgxMjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "salmon asparagus"
     },
     {
       "id": "smoothie-green",
       "description": "A refreshing green smoothie made with spinach, banana, and almond milk.",
-      "imageUrl": "https://images.unsplash.com/photo-1540073202216-5919f7d8307b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z3JlZW4lMjBzbW9vdGhpZXxlbnwwfHx8fDE3NTg5MDAxNTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1610622929850-77f505c3ce5a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncmVlbiUyMHNtb290aGllfGVufDB8fHx8MTc1ODkwMDE1MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "green smoothie"
     },
     {
       "id": "quinoa-salad",
       "description": "A nutritious quinoa salad with black beans, corn, and a lime vinaigrette.",
-      "imageUrl": "https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxxdWlub2ElMjBzYWxhZHxlbnwwfHx8fDE3NTg4Njk4NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1623428187442-b633f414aedc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxxdWlub2ElMjBzYWxhZHxlbnwwfHx8fDE3NTg4Njk4NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "quinoa salad"
+    },
+    {
+      "id": "plank-challenge",
+      "description": "A person holding a plank position, demonstrating core strength.",
+      "imageUrl": "https://images.unsplash.com/photo-1628420265482-ca8aa55b8996?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwbGFuayUyMGNoYWxsZW5nZXxlbnwwfHx8fDE3NTg5NjU0Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plank challenge"
+    },
+    {
+      "id": "squat-challenge",
+      "description": "A person performing a squat, showing leg and glute exercise.",
+      "imageUrl": "https://images.unsplash.com/photo-1675910516854-5bb63390d162?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzcXVhdCUyMGNoYWxsZW5nZXxlbnwwfHx8fDE3NTg5NjU0Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "squat challenge"
+    },
+    {
+      "id": "yoga-challenge",
+      "description": "A person in a yoga pose, promoting flexibility and mindfulness.",
+      "imageUrl": "https://images.unsplash.com/photo-1758524571125-094c376aafb7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx5b2dhJTIwY2hhbGxlbmdlfGVufDB8fHx8MTc1ODk2NTQyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yoga challenge"
+    },
+    {
+      "id": "neck-stretch",
+      "description": "A person gently stretching their neck to relieve tension.",
+      "imageUrl": "https://images.unsplash.com/photo-1701826510629-051bb954fb8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuZWNrJTIwc3RyZXRjaHxlbnwwfHx8fDE3NTg5MTUyNTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neck stretch"
+    },
+    {
+      "id": "wrist-stretch",
+      "description": "Hands and wrists being stretched to prevent strain.",
+      "imageUrl": "https://images.unsplash.com/photo-1642521301291-9b7dcfd13800?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3cmlzdCUyMHN0cmV0Y2h8ZW58MHx8fHwxNzU4ODk3ODE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wrist stretch"
+    },
+    {
+      "id": "walk-break",
+      "description": "Feet walking, symbolizing a short break to move around.",
+      "imageUrl": "https://images.unsplash.com/photo-1624968732046-64d35702ed2e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3YWxraW5nJTIwYnJlYWt8ZW58MHx8fHwxNzU4OTY1NDI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "walking break"
     }
   ]
 }

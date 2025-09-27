@@ -17,6 +17,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from '@/lib/utils';
 import { FitBoxLogo } from '@/components/icons';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { useUser } from '@/context/user-context';
 
 export default function DashboardLayout({
   children,
@@ -24,6 +25,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const { user } = useUser();
 
   const menuItems = [
     {
@@ -54,6 +56,11 @@ export default function DashboardLayout({
     },
   ];
 
+  const getInitials = (name: string) => {
+    if (!name) return '';
+    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+  }
+
   return (
     <div className="flex flex-col min-h-screen bg-background" dir="rtl">
        <header className="sticky top-0 z-50 flex items-center justify-between w-full px-4 py-3 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -72,7 +79,7 @@ export default function DashboardLayout({
                   <Settings className="h-5 w-5" />
                 </button>
                 <Avatar>
-                    <AvatarImage src="https://picsum.photos/seed/1/100/100" />
+                    <AvatarImage src={user?.avatarUrl} />
                     <AvatarFallback><User /></AvatarFallback>
                 </Avatar>
             </div>

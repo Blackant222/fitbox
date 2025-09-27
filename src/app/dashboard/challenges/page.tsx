@@ -1,34 +1,23 @@
+
+"use client";
+
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Award, Zap } from "lucide-react";
 import Image from "next/image";
-import placeholderImages from '@/lib/placeholder-images.json';
-
-const challenges = [
-  {
-    title: "چالش ۳۰ روزه پلانک",
-    description: "قدرت هسته بدن خود را افزایش دهید.",
-    icon: Award,
-    image: placeholderImages.placeholderImages.find(p => p.id === 'quinoa-salad'),
-    duration: "۳۰ روز",
-  },
-  {
-    title: "چالش اسکات",
-    description: "پاهایی قوی‌تر بسازید.",
-    icon: Award,
-    image: placeholderImages.placeholderImages.find(p => p.id === 'salad-bowl'),
-    duration: "۳۰ روز",
-  },
-  {
-    title: "چالش یوگا صبحگاهی",
-    description: "روز خود را با انرژی شروع کنید.",
-    icon: Zap,
-    image: placeholderImages.placeholderImages.find(p => p.id === 'oatmeal-berries'),
-    duration: "۱۵ روز",
-  },
-];
+import { useLocalStorage } from '@/hooks/use-local-storage';
+import { defaultChallenges, Challenge } from '@/lib/data';
 
 export default function ChallengesPage() {
+  const [challenges, setChallenges] = useLocalStorage<Challenge[]>('challenges', defaultChallenges);
+
+  const startChallenge = (id: string) => {
+    // In a real app, this would involve more complex logic
+    // For now, we just log it to show the interaction
+    console.log(`Starting challenge ${id}`);
+  };
+
   return (
     <div className="flex flex-col gap-6" dir="rtl">
       <div className="flex items-center justify-between">
@@ -38,7 +27,7 @@ export default function ChallengesPage() {
       </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {challenges.map((challenge) => (
-          <Card key={challenge.title} className="flex flex-col">
+          <Card key={challenge.id} className="flex flex-col">
             {challenge.image &&
               <Image
                 src={challenge.image.imageUrl}
@@ -49,16 +38,18 @@ export default function ChallengesPage() {
                 className="rounded-t-lg object-cover aspect-[3/2]"
               />
             }
-            <CardHeader className="flex-row items-center gap-4">
-              <challenge.icon className="w-8 h-8 text-primary" />
-              <div>
-                <CardTitle>{challenge.title}</CardTitle>
-                <CardDescription>{challenge.description}</CardDescription>
-              </div>
+            <CardHeader>
+                <div className="flex items-center gap-3">
+                    <Award className="w-8 h-8 text-primary" />
+                    <div>
+                        <CardTitle>{challenge.title}</CardTitle>
+                        <CardDescription>{challenge.description}</CardDescription>
+                    </div>
+                </div>
             </CardHeader>
             <CardContent className="flex-grow flex items-end justify-between">
                 <span className="text-sm text-muted-foreground">{challenge.duration}</span>
-              <Button>شروع</Button>
+              <Button onClick={() => startChallenge(challenge.id)}>شروع</Button>
             </CardContent>
           </Card>
         ))}

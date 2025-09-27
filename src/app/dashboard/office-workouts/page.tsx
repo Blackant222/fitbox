@@ -1,31 +1,16 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+
+"use client";
+
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Clock, Zap } from "lucide-react";
 import Image from 'next/image';
-import placeholderImages from '@/lib/placeholder-images.json';
-
-const officeWorkouts = [
-  {
-    title: "کشش گردن",
-    description: "برای رفع گرفتگی گردن و شانه‌ها.",
-    duration: "۱ دقیقه",
-    image: placeholderImages.placeholderImages.find(p => p.id === 'salmon-asparagus'),
-  },
-  {
-    title: "کشش مچ دست",
-    description: "جلوگیری از درد مچ ناشی از تایپ.",
-    duration: "۲ دقیقه",
-     image: placeholderImages.placeholderImages.find(p => p.id === 'grilled-chicken'),
-  },
-  {
-    title: "بلند شدن و راه رفتن",
-    description: "یک استراحت کوتاه برای بهبود گردش خون.",
-    duration: "۵ دقیقه",
-     image: placeholderImages.placeholderImages.find(p => p.id === 'smoothie-green'),
-  },
-];
+import { useLocalStorage } from "@/hooks/use-local-storage";
+import { defaultOfficeWorkouts, OfficeWorkout } from "@/lib/data";
 
 export default function OfficeWorkoutsPage() {
+  const [workouts, setWorkouts] = useLocalStorage<OfficeWorkout[]>('officeWorkouts', defaultOfficeWorkouts);
+
   return (
     <div className="flex flex-col gap-6" dir="rtl">
       <div className="flex items-center justify-between">
@@ -39,8 +24,8 @@ export default function OfficeWorkoutsPage() {
       </div>
 
       <div className="grid gap-4">
-        {officeWorkouts.map((workout) => (
-          <Card key={workout.title}>
+        {workouts.map((workout) => (
+          <Card key={workout.id}>
             <CardContent className="p-4 flex items-center gap-4">
                {workout.image &&
                  <Image

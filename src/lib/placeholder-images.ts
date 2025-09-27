@@ -1,10 +1,15 @@
+
 import data from './placeholder-images.json';
 
-export type ImagePlaceholder = {
+export type ImagePlaceholderData = {
   id: string;
   description: string;
   imageUrl: string;
   imageHint: string;
 };
 
-export const PlaceHolderImages: ImagePlaceholder[] = data.placeholderImages;
+export const placeholderImages: ImagePlaceholderData[] = data.placeholderImages;
+
+export const getImage = (id: string): ImagePlaceholderData | undefined => {
+    return placeholderImages.find(p => p.id === id);
+}

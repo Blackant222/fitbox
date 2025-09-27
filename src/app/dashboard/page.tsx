@@ -1,4 +1,6 @@
 
+"use client";
+
 import {
   Card,
   CardContent,
@@ -6,8 +8,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Dumbbell, Flame, Target, Zap } from "lucide-react";
+import { Dumbbell, Flame, Target, Zap, User } from "lucide-react";
 import Link from "next/link";
+import { useUser } from "@/context/user-context";
 
 const quickActions = [
     {
@@ -37,11 +40,21 @@ const quickActions = [
 ]
 
 export default function DashboardPage() {
+  const { user } = useUser();
+  const userName = user?.name || 'کاربر';
+
+  // These would be calculated based on stored user data
+  const weeklyWorkouts = 4;
+  const caloriesBurned = 1832;
+  const targetWeight = 85;
+  const weightDiff = 3;
+
+
   return (
     <div className="flex flex-col gap-6" dir="rtl">
       <Card className="bg-primary/10 border-primary/20">
           <CardHeader>
-            <CardTitle>خوش آمدید!</CardTitle>
+            <CardTitle>خوش آمدی، {userName}!</CardTitle>
             <CardDescription>فعالیت امروز خود را انتخاب کنید.</CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4">
@@ -72,7 +85,7 @@ export default function DashboardPage() {
             <Dumbbell className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">۴</div>
+            <div className="text-2xl font-bold">{weeklyWorkouts}</div>
             <p className="text-xs text-muted-foreground">۲+ نسبت به هفته قبل</p>
           </CardContent>
         </Card>
@@ -82,7 +95,7 @@ export default function DashboardPage() {
             <Flame className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">۱٬۸۳۲</div>
+            <div className="text-2xl font-bold">{caloriesBurned.toLocaleString('fa-IR')}</div>
             <p className="text-xs text-muted-foreground">این هفته سوزانده شد</p>
           </CardContent>
         </Card>
@@ -92,8 +105,8 @@ export default function DashboardPage() {
             <Target className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">۸۵ kg</div>
-            <p className="text-xs text-muted-foreground">۳ کیلوگرم تا هدف</p>
+            <div className="text-2xl font-bold">{targetWeight} kg</div>
+            <p className="text-xs text-muted-foreground">{weightDiff} کیلوگرم تا هدف</p>
           </CardContent>
         </Card>
         </CardContent>
