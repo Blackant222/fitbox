@@ -99,7 +99,7 @@ export default function WorkoutsPage() {
                         <Input id="reps" name="reps" type="number" placeholder="10" required />
                         </div>
                         <div className="space-y-2">
-                        <Label htmlFor="rest">استراحت (ثانیه)</Label>
+                        <Label htmlFor="rest">استراحت (ثانیه)</Label>                        
                         <Input id="rest" name="rest" type="number" placeholder="90" required />
                         </div>
                     </div>

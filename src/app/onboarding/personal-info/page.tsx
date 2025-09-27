@@ -15,6 +15,7 @@ export default function PersonalInfoPage() {
   const { user, updateUser } = useUser();
   const { register, handleSubmit, setValue, watch } = useForm({
     defaultValues: {
+      name: user?.name || '',
       weight: user?.weight || 70,
       height: user?.height || 175,
       age: user?.age || 30,
@@ -25,6 +26,7 @@ export default function PersonalInfoPage() {
   const onSubmit = (data: any) => {
     // React Hook Form gives strings, convert to numbers
     const numericData = {
+        name: data.name,
         weight: Number(data.weight),
         height: Number(data.height),
         age: Number(data.age),
@@ -42,6 +44,10 @@ export default function PersonalInfoPage() {
             <Card>
                 <CardContent className="pt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
+                        <Label htmlFor="name">نام</Label>
+                        <Input id="name" type="text" {...register('name')} />
+                    </div>
+                    <div className="space-y-2">
                         <Label htmlFor="weight">وزن (کیلوگرم)</Label>
                         <Input id="weight" type="number" {...register('weight')} />
                     </div>
@@ -53,7 +59,7 @@ export default function PersonalInfoPage() {
                         <Label htmlFor="age">سن</Label>
                         <Input id="age" type="number" {...register('age')} />
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-2 md:col-span-2">
                         <Label>جنسیت</Label>
                          <RadioGroup
                             defaultValue={watch('gender')}

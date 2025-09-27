@@ -60,6 +60,7 @@ export default function SummaryPage() {
                 <CardTitle>خلاصه پروفایل</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
+                <div className="flex justify-between"><span>نام:</span> <span className="font-semibold">{user.name}</span></div>
                 <div className="flex justify-between"><span>هدف اصلی:</span> <span className="font-semibold">{goalLabels[user.primaryGoal || 'general-fitness']}</span></div>
                 <div className="flex justify-between"><span>سطح فعالیت:</span> <span className="font-semibold">{activityLabels[user.activityLevel || '3-4']}</span></div>
                 <div className="flex justify-between"><span>وزن:</span> <span className="font-semibold">{user.weight} کیلوگرم</span></div>
