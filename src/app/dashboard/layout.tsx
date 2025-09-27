@@ -35,7 +35,6 @@ export default function DashboardLayout({
       href: '/dashboard',
       label: 'خانه',
       icon: LayoutDashboard,
-      isHome: true,
     },
     {
       href: '/dashboard/nutrition',
@@ -80,22 +79,17 @@ export default function DashboardLayout({
       {showNav && (
         <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center gap-2 p-2 rounded-full border bg-background/90 backdrop-blur-sm shadow-lg">
           {menuItems.map((item) => {
-            const isActive = item.isHome
-              ? pathname === '/dashboard'
-              : pathname.startsWith(item.href);
+            const isActive = item.href === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
                   'flex flex-col items-center justify-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-all',
-                  'w-20 h-14', // Consistent sizing for all items
+                  'w-20 h-14',
                   isActive
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
-                  item.isHome 
-                    ? 'bg-primary/10 transform scale-110 -translate-y-2 shadow-md shadow-primary/20' 
-                    : ''
+                    ? 'text-primary bg-primary/10 transform scale-110 -translate-y-2 shadow-md shadow-primary/20'
+                    : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground'
                 )}
               >
                 <item.icon className="h-5 w-5" />

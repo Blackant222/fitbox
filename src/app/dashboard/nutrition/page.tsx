@@ -57,11 +57,6 @@ export default function NutritionPage() {
     setIsGeneratingPlan(false);
   };
 
-  // Dummy data for now, will be replaced with real tracking
-  const caloriesConsumed = 1800;
-  const calorieGoal = 2500;
-  const protein = 120, carbs = 200, fat = 60;
-
   return (
     <div className="flex flex-col gap-6" dir="rtl">
       <div className="flex items-center justify-between">
@@ -86,17 +81,6 @@ export default function NutritionPage() {
                     <CardTitle>خلاصه امروز</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    <div>
-                        <div className="flex justify-between items-center mb-1">
-                          <h3 className="font-semibold">کالری دریافتی</h3>
-                          <p className="text-sm text-muted-foreground">{caloriesConsumed} / {calorieGoal} کالری</p>
-                        </div>
-                        <Progress value={(caloriesConsumed / calorieGoal) * 100} />
-                    </div>
-                    <div>
-                        <h3 className="font-semibold">ماکرونوترینت‌ها</h3>
-                        <p className="text-muted-foreground">پروتئین: {protein} گ، کربوهیدرات: {carbs} گ، چربی: {fat} گ</p>
-                    </div>
                      <div>
                         <div className="flex justify-between items-center mb-1">
                             <h3 className="font-semibold">آب مصرفی</h3>
@@ -108,6 +92,9 @@ export default function NutritionPage() {
                             <Button size="icon" variant="outline" onClick={() => setWaterIntake(waterIntake + 1)}>+</Button>
                         </div>
                     </div>
+                     <div className="text-center p-4 border-2 border-dashed rounded-lg">
+                        <p className="text-muted-foreground">ویژگی‌های ردیابی کالری و ماکرونوترینت به زودی اضافه خواهند شد!</p>
+                     </div>
                 </CardContent>
             </Card>
         </TabsContent>
