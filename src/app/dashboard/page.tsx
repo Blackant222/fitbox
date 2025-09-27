@@ -52,7 +52,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4">
             {quickActions.map((action) => (
-                <Link href={action.href} key={action.href} className="block">
+                <Link href={action.href} key={action.title} className="block">
                     <Card className="hover:bg-accent transition-colors h-full">
                         <CardHeader className="flex flex-row items-center gap-3 space-y-0 p-4">
                            <action.icon className="w-8 h-8 text-primary" />
