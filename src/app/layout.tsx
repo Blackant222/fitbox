@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { UserProvider } from "@/context/user-context";
+import { DesignProvider } from "@/context/design-context";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,17 +27,19 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <UserProvider>
-            {children}
-            <Toaster />
-          </UserProvider>
-        </ThemeProvider>
+        <DesignProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <UserProvider>
+              {children}
+              <Toaster />
+            </UserProvider>
+          </ThemeProvider>
+        </DesignProvider>
       </body>
     </html>
   );
